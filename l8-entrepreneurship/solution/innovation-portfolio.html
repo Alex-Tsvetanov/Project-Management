@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Иновационно портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --navy: #14213d;
+    --navy-2: #24345c;
+    --cream: #f6f4ef;
+    --card: #fbfaf7;
+    --line: #dcd8cf;
+    --muted: #55607a;
+    --gold: #c9a227;
+    --constrain: #b23a48;
+    --enhance: #2f6fb0;
+    --accept: #3d8b5a;
+    --violet: #7a4fb5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); }
+  body { font-family: "Rubik", "Helvetica Neue", Arial, sans-serif; color: var(--navy); font-size: 19px; line-height: 1.4; }
+  .slide { width: 1280px; height: 720px; padding: 64px 84px 56px; position: relative; overflow: hidden; page-break-after: always; background: var(--cream); }
+  .slide:last-child { page-break-after: auto; }
+  .dark { background: var(--navy); color: #f3efe6; }
+  h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { font-size: 64px; line-height: 1.08; }
+  h2 { font-size: 40px; line-height: 1.12; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 21px; margin-bottom: 26px; }
+  .dark .sub { color: #b9c3dc; }
+  .accent { width: 106px; height: 5px; background: var(--gold); margin-bottom: 26px; }
+  .num { position: absolute; left: 84px; bottom: 26px; font-size: 14px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .g5 { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .card p, .card li { font-size: 16.5px; color: #33405c; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  .bar { border-top: 5px solid; }
+  .c { border-color: var(--constrain); } .e { border-color: var(--enhance); } .a { border-color: var(--accept); } .v { border-color: var(--violet); } .gd { border-color: var(--gold); }
+  .tc { color: var(--constrain); } .te { color: var(--enhance); } .ta { color: var(--accept); } .tv { color: var(--violet); }
+  table.data { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.data th { text-align: left; font-weight: 600; background: var(--navy); color: #fff; padding: 8px 10px; }
+  table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: #2b3754; }
+  table.data tr:nth-child(even) td { background: #fbfaf7; }
+  table.data td.r, table.data th.r { text-align: right; white-space: nowrap; }
+  table.data td.m, table.data th.m { text-align: center; white-space: nowrap; }
+  table.data tr.total td { font-weight: 600; border-top: 2px solid var(--navy); background: transparent; }
+  table.data.tight td, table.data.tight th { padding: 5px 8px; font-size: 14.5px; line-height: 1.3; }
+  .toc { border-top: 1px solid var(--line); }
+  .toc div { display: flex; gap: 60px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 24px; font-weight: 500; }
+  .toc span { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; width: 50px; }
+  .note { font-size: 15px; color: var(--muted); margin-top: 14px; }
+  .big { font-family: "Source Serif 4", Georgia, serif; font-size: 34px; font-weight: 700; }
+  .kpi { display: flex; gap: 14px; }
+  .kpi .card { flex: 1; text-align: center; padding: 12px 10px; }
+  .kpi .big { display: block; }
+  .kpi small { color: var(--muted); font-size: 14.5px; }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .steps .card { display: flex; gap: 16px; align-items: flex-start; padding: 14px 18px; }
+  .steps .n { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; width: 28px; flex: none; }
+
+  /* scores and pills */
+  .sc { display: inline-block; min-width: 34px; text-align: center; font-weight: 600; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  .hi { background: #c8424f; } .md { background: #e0b43a; color: #3a2c00; } .lo { background: #4f9a69; } .nx { background: var(--navy-2); }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px; color: #fff; white-space: nowrap; }
+  .pill.wf { background: var(--navy-2); } .pill.ag { background: var(--enhance); } .pill.hy { background: var(--violet); } .pill.xp { background: var(--accept); }
+
+  /* decision matrix */
+  .dm td.s { text-align: center; font-weight: 600; font-size: 16px; }
+  .dm td.s5 { background: #dcefe2 !important; } .dm td.s4 { background: #ecf5ee !important; }
+  .dm td.s1 { background: #f6dfe1 !important; } .dm td.s2 { background: #fbeef0 !important; }
+  .dm th.hyc, .dm td.hyc { box-shadow: inset 2px 0 0 var(--violet), inset -2px 0 0 var(--violet); }
+  .bars { display: flex; flex-direction: column; gap: 14px; }
+  .bars .row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
+  .bars .track { height: 38px; background: #ebe8e1; border-radius: 6px; }
+  .bars .fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-weight: 600; font-size: 16px; }
+
+  /* timeline */
+  .tl { display: grid; grid-template-columns: 150px repeat(8, 1fr); column-gap: 4px; row-gap: 8px; align-items: stretch; }
+  .tl .mh { font-size: 14.5px; font-weight: 600; color: var(--muted); text-align: center; padding-bottom: 2px; border-bottom: 2px solid var(--line); }
+  .tl .ln { font-size: 15.5px; font-weight: 600; display: flex; align-items: center; color: var(--navy); }
+  .tl .ln small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .tl .b { border-radius: 6px; padding: 7px 9px; font-size: 13.5px; line-height: 1.25; color: #fff; display: flex; flex-direction: column; justify-content: center; min-height: 50px; }
+  .tl .b b { font-weight: 600; font-size: 14.5px; }
+  .tl .wfb { background: var(--navy-2); }
+  .tl .scb { background: var(--enhance); }
+  .tl .kbb { background: var(--accept); }
+  .tl .exb { background: #fff; color: var(--navy); border: 1.5px dashed var(--constrain); }
+  .tl .gt { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: right; line-height: 1.2; }
+  .tl .gt i { width: 14px; height: 14px; background: var(--gold); transform: rotate(45deg); flex: none; display: inline-block; }
+  .tl .empty { min-height: 46px; }
+
+  /* kanban */
+  .kb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .kb .col { background: #ebe8e1; border-radius: 8px; padding: 8px; min-height: 270px; }
+  .kb .col h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .kb .col .wip { font-size: 11.5px; color: var(--constrain); font-weight: 600; margin-bottom: 8px; display: block; }
+  .kb .col .wip.nowip { color: var(--muted); font-weight: 400; }
+  .kb .t { background: #fff; border-radius: 6px; padding: 6px 7px; font-size: 12.5px; line-height: 1.25; margin-bottom: 6px; border-left: 4px solid var(--enhance); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .kb .t.must { border-left-color: var(--constrain); } .kb .t.should { border-left-color: #e0b43a; } .kb .t.bug { border-left-color: var(--violet); }
+
+  .quote { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--navy); }
+  .ai-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: #33405c; }
+  .ai-row:last-child { border-bottom: 0; }
+  .ai-row b { color: var(--navy); font-weight: 600; }
+  .pc li { margin-bottom: 7px; }
+  .who { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 0; font-size: 15.5px; }
+  .who div { padding: 6px 12px; border-bottom: 1px solid var(--line); color: #2b3754; }
+  .who .h { background: var(--navy); color: #fff; font-weight: 600; border-bottom: 0; }
+  .who .n { font-weight: 600; color: var(--navy); }
+  .who .n small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .play { display: grid; grid-template-columns: 112px 1fr; gap: 0; }
+  .play > div { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 15.5px; color: #2b3754; }
+  .play .t { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: var(--gold); font-size: 18px; }
+  .play b { color: var(--navy); }
+  .play i { color: var(--muted); }
+  .tuck { display: flex; gap: 6px; }
+  .tuck div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 6px; background: #ebe8e1; font-size: 14px; font-weight: 500; }
+  .tuck div.now { background: var(--constrain); color: #fff; }
+  .tuck div.next { background: #fff; border: 2px dashed var(--accept); }
+
+  /* lecture 8 additions */
+  .hz { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .hz .card { padding: 14px 18px; }
+  .hz .hd { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+  .hz .hd b { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; }
+  .hz .hd span { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .hz dl { display: grid; grid-template-columns: 92px 1fr; gap: 5px 10px; font-size: 14.5px; color: #33405c; margin-top: 8px; }
+  .hz dt { font-weight: 600; color: var(--navy); font-size: 13.5px; }
+  .src { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; color: #fff; }
+  .src.h { background: var(--navy-2); } .src.ai { background: var(--violet); }
+  .ok { color: var(--accept); font-weight: 600; } .no { color: var(--constrain); font-weight: 600; } .mb { color: #a37b00; font-weight: 600; }
+  .split { display: flex; height: 56px; border-radius: 8px; overflow: hidden; font-weight: 600; color: #fff; font-size: 16px; }
+  .split div { display: flex; align-items: center; justify-content: center; }
+  .lbl { font-size: 14px; font-weight: 600; color: var(--muted); margin: 10px 0 5px; }
+  .gantt { display: grid; grid-template-columns: 190px repeat(12, 1fr); column-gap: 3px; row-gap: 9px; align-items: center; font-size: 13px; }
+  .gantt .mh { text-align: center; color: var(--muted); font-weight: 600; font-size: 13px; }
+  .gantt .rl { grid-column: 1; font-weight: 600; font-size: 14.5px; line-height: 1.2; }
+  .gantt .rl small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+  .gantt .b { height: 40px; border-radius: 6px; color: #fff; display: flex; align-items: center; padding: 0 8px; font-size: 12.5px; font-weight: 500; line-height: 1.15; }
+  .gantt .gt { height: 40px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; text-align: center; line-height: 1.1; color: var(--navy); }
+  .gantt .gt i { width: 13px; height: 13px; background: var(--gold); transform: rotate(45deg); display: inline-block; margin-right: 5px; flex: none; }
+  table.data.ideas td, table.data.ideas th { font-size: 14px; padding: 4px 8px; }
+  .ask { border: 2px solid var(--gold); border-radius: 12px; padding: 18px 22px; background: #fffaf0; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;">
+  <div class="accent"></div>
+  <span class="tag">Лекция 8 · Корпоративно предприемачество</span>
+  <h1>Иновационно портфолио<br>на ИТ компания</h1>
+  <p class="sub" style="margin-top:22px;font-size:24px;">AI Innovation Challenge: три хоризонта, 100 000 € по модела 70–20–10 и защита пред ръководството</p>
+  <p style="position:absolute;bottom:56px;left:84px;color:#b9c3dc;font-size:17px;">Технически университет – София · Управление на проекти · Упражнение</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Съдържание</h2>
+  <p class="sub">Ние сме вътрешни предприемачи в компанията, която направи приложението за лични финанси (Лекции 1–6)</p>
+  <div class="toc">
+    <div><span>01</span>Компанията, проблемите и какво носим от Лекции 1–7</div>
+    <div><span>02</span>Шест идеи: наши и от AI, оценка и избор</div>
+    <div><span>03</span>Портфолио по трите хоризонта и бюджет 70–20–10</div>
+    <div><span>04</span>План, предишните теми на практика и AI с външното тестване</div>
+    <div><span>05</span>Ползи, рискове и защо ръководството да одобри</div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <span class="tag">01 · Компанията</span>
+  <h2>Софтуерна компания с 25 души в София</h2>
+  <p class="sub">Приложението за лични финанси вече е пуснато. Сега ръководството дава 100 000 € за иновации</p>
+  <div class="grid g2" style="grid-template-columns: 1fr 1.25fr;">
+    <div>
+      <div class="card bar e" style="margin-bottom:14px;"><h3>Основна дейност</h3><ul>
+        <li><b>Разработка по поръчка</b>: мобилни приложения за клиенти, около 80% от приходите</li>
+        <li><b>Собствен продукт</b>: приложението за лични финанси (v1.0 в м.6, AI съвети във v1.1)</li></ul></div>
+      <div class="card bar gd"><h3>Защо иновации сега</h3><ul>
+        <li>Лекцията: компаниите живеят все по-кратко, стартъпите и AI сменят пазара</li>
+        <li>Без нов източник на приход разчитаме изцяло на чужди поръчки</li></ul></div>
+    </div>
+    <div class="card bar c"><h3>Основни проблеми</h3>
+      <table class="data tight" style="margin-top:6px;">
+        <tr><th>Проблем</th><th>Откъде го знаем</th></tr>
+        <tr><td>AI инструментите за писане на код свалят цената на поръчките</td><td>Клиентите искат по-ниски оферти</td></tr>
+        <tr><td>Приложението е безплатно и още не носи приходи</td><td>SMART цел 2 е за потребители, не за пари</td></tr>
+        <tr><td>Част от потребителите спират след първия месец</td><td>Отзиви в магазините след пускането</td></tr>
+        <tr><td>Банковите приложения добавят свои анализи</td><td>Заплаха от SWOT (Лекция 2)</td></tr>
+        <tr><td>Добри разработчици напускат, за да правят стартъпи</td><td>Причина за КП от лекцията</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="note">Компанията, броят хора и делът на приходите са наше допускане. Упражнението оставя избора на екипа.</p>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <span class="tag">01 · Изходни данни</span>
+  <h2>Какво носим от Лекции 1–7</h2>
+  <p class="sub">Иновационните идеи не започват от нулата. Предишните анализи подсказват къде да търсим</p>
+  <div class="grid" style="grid-template-columns: repeat(7, 1fr); gap: 10px;">
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л1 · Жизнен цикъл</h3><p style="font-size:14px;">Всяка инициатива е проект със свои фази. Хоризонт 3 спира след прототипа</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л2 · SWOT, SMART</h3><p style="font-size:14px;">Заплахата „банкови приложения“ и възможността „отворено банкиране“ дават идеите</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л3 · Обхват</h3><p style="font-size:14px;">Приоритетна матрица за всяка инициатива. „Won't“ от v1 (инвестиции) се връща като идея</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л4 · Оценка</h3><p style="font-size:14px;">Същите ставки: 200, 180, 220, 160 €/ден. Bottom-Up за всеки хоризонт</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л5 · Риск</h3><p style="font-size:14px;">Скала В × Вз от 1 до 25. Риск С2 „грешни AI отговори“ е известен</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л6 · Подходи</h3><p style="font-size:14px;">Hybrid за хоризонт 1, Agile MVP за 2, кратки експерименти за 3</p></div>
+    <div class="card bar gd" style="padding:12px;"><h3 style="font-size:16px;">Л7 · Лидерство</h3><p style="font-size:14px;">Кой води всяка инициатива и как решаваме спора „поръчки срещу иновации“</p></div>
+  </div>
+  <div class="card" style="margin-top:18px;"><p style="font-size:17px;"><b>Въпросът сега:</b> кои три инициативи да финансираме с 100 000 €, така че да пазим днешния бизнес, да отворим нов пазар и да имаме евтина опция за бъдещето.</p></div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <span class="tag">02 · Human + AI</span>
+  <h2>Шест идеи: три наши, три от AI</h2>
+  <p class="sub" style="margin-bottom:16px;">Първо генерирахме идеите сами, после ги дадохме на AI (Claude) за анализ, подобрения и още три предложения</p>
+  <table class="data tight ideas">
+    <tr><th style="width:52px;">№</th><th>Идея</th><th style="width:300px;">Какво добави или каза AI</th><th style="width:290px;">Наше решение</th></tr>
+    <tr><td><span class="src h">Ч1</span></td><td>AI категоризация на разходите и прогноза за края на месеца + Premium абонамент</td><td>Предложи малък модел на телефона и голям езиков модел само за неясните ~10%: по-евтино и по-малко данни навън</td><td><span class="ok">Приемаме</span> с подобрението на AI</td></tr>
+    <tr><td><span class="src h">Ч2</span></td><td>„Бизнес режим“ за фрийлансъри и микрофирми: фактури, разходи, праг за ДДС</td><td>Предложи сканиране на касови бележки с AI</td><td><span class="ok">Приемаме</span>. Правилата за ДДС проверява счетоводител, не AI</td></tr>
+    <tr><td><span class="src h">Ч3</span></td><td>Модул за анализ на разходите, който малки банки вграждат под своя марка</td><td>Предупреди, че продажбата на банка трае 12–18 месеца</td><td><span class="mb">Отлагаме</span>: не носи резултат в рамките на бюджета</td></tr>
+    <tr><td><span class="src ai">AI1</span></td><td>Робо-съветник за инвестиции</td><td>Оцени го като лесен за реализиране</td><td><span class="no">Отхвърляме</span>: инвестиционен съвет изисква лиценз. AI пропусна регулацията</td></tr>
+    <tr><td><span class="src ai">AI2</span></td><td>Спестовни предизвикателства с приятели (игровизация)</td><td>Евтино и бързо</td><td><span class="no">Отхвърляме</span>: лесно се копира и изисква споделяне на финансови данни</td></tr>
+    <tr><td><span class="src ai">AI3</span></td><td>Финансов агент: намира забравени абонаменти и по-евтини тарифи за ток, телефон и застраховки и ги сменя с одобрение от потребителя</td><td>Свърза го с отвореното финансиране в ЕС</td><td><span class="ok">Приемаме</span> като хоризонт 3, но само прототип</td></tr>
+  </table>
+  <p class="note" style="margin-top:8px;font-size:14px;">Правило, както в лекцията: AI групира и сравнява, но екипът проверява данните и взема решението. Числата за пазара, които AI даде, не използваме без източник.</p>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <span class="tag">02 · Оценка</span>
+  <h2>Претеглена оценка по шестте критерия</h2>
+  <p class="sub">Оценки от 1 до 5. При ресурси и рискове 5 значи „малко ресурси“ и „нисък риск“</p>
+  <table class="data dm">
+    <tr><th>Критерий</th><th class="m">Тежест</th><th class="m">Ч1</th><th class="m">Ч2</th><th class="m">Ч3</th><th class="m">AI1</th><th class="m">AI2</th><th class="m">AI3</th></tr>
+    <tr><td>Бизнес стойност</td><td class="m">25%</td><td class="s s4">4</td><td class="s s4">4</td><td class="s s4">4</td><td class="s">3</td><td class="s s2">2</td><td class="s s5">5</td></tr>
+    <tr><td>Технологична реализуемост</td><td class="m">20%</td><td class="s s5">5</td><td class="s s4">4</td><td class="s">3</td><td class="s s2">2</td><td class="s s5">5</td><td class="s s2">2</td></tr>
+    <tr><td>Степен на иновативност</td><td class="m">15%</td><td class="s s2">2</td><td class="s">3</td><td class="s">3</td><td class="s">3</td><td class="s s2">2</td><td class="s s5">5</td></tr>
+    <tr><td>Необходими ресурси</td><td class="m">15%</td><td class="s s4">4</td><td class="s">3</td><td class="s s2">2</td><td class="s s1">1</td><td class="s s4">4</td><td class="s s2">2</td></tr>
+    <tr><td>Потенциални рискове</td><td class="m">15%</td><td class="s s4">4</td><td class="s">3</td><td class="s s2">2</td><td class="s s1">1</td><td class="s">3</td><td class="s s2">2</td></tr>
+    <tr><td>Конкурентни предимства</td><td class="m">10%</td><td class="s">3</td><td class="s s4">4</td><td class="s">3</td><td class="s s2">2</td><td class="s s1">1</td><td class="s s5">5</td></tr>
+    <tr class="total"><td>Претеглена оценка</td><td class="m">100%</td><td class="s">3,80</td><td class="s">3,55</td><td class="s">2,95</td><td class="s">2,10</td><td class="s">2,95</td><td class="s">3,50</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:16px;">
+    <div class="card bar a" style="padding:12px 16px;"><h3>Избрани: Ч1, Ч2, AI3</h3><p>Първите три по оценка. Попадат точно в трите хоризонта.</p></div>
+    <div class="card bar v" style="padding:12px 16px;"><h3>Защо AI3 при висок риск</h3><p>Хоризонт 3 трябва да е рискован. Ограничаваме го с 10% от бюджета и критерии за спиране.</p></div>
+    <div class="card bar c" style="padding:12px 16px;"><h3>Проверка</h3><p>Ако тежестта на риска се удвои до 30%, първите три остават същите: 3,84, 3,45 и 3,24 срещу 2,96 за AI2.</p></div>
+  </div>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <span class="tag">03 · Три хоризонта</span>
+  <h2>Портфолио: по една инициатива за всеки хоризонт</h2>
+  <p class="sub">Трите хоризонта се управляват паралелно: днешните приходи финансират бъдещите</p>
+  <div class="hz">
+    <div class="card bar e">
+      <div class="hd"><b>Хоризонт 1</b><span>Настоящ бизнес · Ч1</span></div>
+      <h3>Умен бюджет + Premium</h3>
+      <p style="font-size:15px;">AI сам слага категория на всеки разход и показва прогноза „до края на месеца ще похарчиш…“. Платен абонамент 4,99 €/мес.</p>
+      <dl>
+        <dt>Иновация</dt><dd>Инкрементална: подобрява съществуващия продукт</dd>
+        <dt>Стойност</dt><dd>Първи приход от приложението. Точка на равновесие: 1 090 абоната за година</dd>
+        <dt>Рискове</dt><dd>Малко платени абонати. Разходът за AI расте с потребителите</dd>
+        <dt>AI</dt><dd>Малък модел на телефона, голям модел само за неясните случаи</dd>
+      </dl>
+    </div>
+    <div class="card bar a">
+      <div class="hd"><b>Хоризонт 2</b><span>Нови възможности · Ч2</span></div>
+      <h3>Бизнес режим за фрийлансъри</h3>
+      <p style="font-size:15px;">Същото приложение, нов сегмент: разделя лични и служебни разходи, издава фактури и предупреждава преди прага за регистрация по ДДС.</p>
+      <dl>
+        <dt>Иновация</dt><dd>Допълнителна: същият продукт в нов, по-голям пазар</dd>
+        <dt>Стойност</dt><dd>Хипотеза: 400 платени профила × 6,99 €/мес ≈ 33 500 €/год. от година 2</dd>
+        <dt>Рискове</dt><dd>Грешка в данъчните правила. Конкуренция от софтуер за фактуриране</dd>
+        <dt>AI</dt><dd>Снимка на касова бележка → разход с категория и ДДС</dd>
+      </dl>
+    </div>
+    <div class="card bar v">
+      <div class="hd"><b>Хоризонт 3</b><span>Бъдещи иновации · AI3</span></div>
+      <h3>Финансов агент</h3>
+      <p style="font-size:15px;">Агентът открива забравени абонаменти и по-евтини тарифи и подготвя смяната. Потребителят одобрява всяко действие.</p>
+      <dl>
+        <dt>Иновация</dt><dd>Разрушителна: от приложение, което показва, към агент, който действа. Нов бизнес модел с комисиона</dd>
+        <dt>Стойност</dt><dd>Хипотеза за пилота: 25 € комисиона на смяна от доставчика</dd>
+        <dt>Рискове</dt><dd>Правна рамка за действие от името на клиента. Грешно действие на агента</dd>
+        <dt>AI</dt><dd>Агент с езиков модел върху банковите транзакции</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <span class="tag">03 · 70–20–10</span>
+  <h2>Разпределение на 100 000 €: 65–25–10</h2>
+  <p class="sub">Тръгваме от модела 70–20–10 и местим 5% от основните към съседните иновации</p>
+  <div class="grid g2" style="grid-template-columns: 1.1fr 1fr; gap: 28px;">
+    <div>
+      <div class="lbl">Моделът (Nagji и Tuff, HBR 2012)</div>
+      <div class="split"><div style="width:70%;background:var(--enhance);">Core 70 000 €</div><div style="width:20%;background:var(--accept);">20 000 €</div><div style="width:10%;background:var(--violet);">10k</div></div>
+      <div class="lbl">Нашето предложение</div>
+      <div class="split"><div style="width:65%;background:var(--enhance);">Хоризонт 1 · 65 000 €</div><div style="width:25%;background:var(--accept);">Х2 · 25 000 €</div><div style="width:10%;background:var(--violet);">10k</div></div>
+      <table class="data tight" style="margin-top:18px;">
+        <tr><th>Категория</th><th class="r">Модел</th><th class="r">Ние</th><th class="r">€</th></tr>
+        <tr><td>Основни (Core) · Х1</td><td class="r">70%</td><td class="r">65%</td><td class="r">65 000</td></tr>
+        <tr><td>Съседни (Adjacent) · Х2</td><td class="r">20%</td><td class="r">25%</td><td class="r">25 000</td></tr>
+        <tr><td>Трансформационни · Х3</td><td class="r">10%</td><td class="r">10%</td><td class="r">10 000</td></tr>
+        <tr class="total"><td>Общо</td><td class="r">100%</td><td class="r">100%</td><td class="r">100 000</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="card bar gd" style="margin-bottom:12px;"><h3>Защо отклонение</h3><ul>
+        <li>Част от основните иновации (AI съветите) вече е платена в бюджета на v1.1 от Лекция 4</li>
+        <li>В същото изследване технологичните компании дават повече на съседните иновации от средното</li>
+        <li>Bottom-Up оценката дава 65 000 € за Х1 и 25 000 € за минимален продукт в Х2</li></ul></div>
+      <div class="card bar v"><h3>Защо не повече за хоризонт 3</h3><ul>
+        <li>Правната рамка още не е ясна. Първо проверяваме дали изобщо може</li>
+        <li>10 000 € стигат за прототип и пилот. Следващото финансиране зависи от резултата</li></ul></div>
+    </div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <span class="tag">03 · Bottom-Up</span>
+  <h2>Откъде идват сумите</h2>
+  <p class="sub">Ставките от Лекция 4: ръководител 200, дизайнер 180, разработчик 220, QA 160 €/ден</p>
+  <div class="grid g3" style="gap:14px;">
+    <div class="card bar e" style="padding:12px 14px;"><h3>Х1 · Умен бюджет + Premium</h3>
+      <table class="data tight"><tr><td>Разработчици, 150 дни</td><td class="r">33 000</td></tr><tr><td>Дизайнер, 30 дни</td><td class="r">5 400</td></tr><tr><td>QA, 45 дни</td><td class="r">7 200</td></tr><tr><td>Ръководител, 30 дни</td><td class="r">6 000</td></tr><tr><td>AI модел и облак, 12 мес.</td><td class="r">3 600</td></tr><tr><td>Външен тест на AI</td><td class="r">4 000</td></tr><tr><td>Общи условия за абонамента</td><td class="r">1 500</td></tr><tr><td>Резерв (7%)</td><td class="r">4 300</td></tr><tr class="total"><td>Общо</td><td class="r">65 000</td></tr></table></div>
+    <div class="card bar a" style="padding:12px 14px;"><h3>Х2 · Бизнес режим</h3>
+      <table class="data tight"><tr><td>20 интервюта, ръков. 10 дни</td><td class="r">2 000</td></tr><tr><td>Дизайнер, 15 дни</td><td class="r">2 700</td></tr><tr><td>Разработчик, 70 дни</td><td class="r">15 400</td></tr><tr><td>QA, 15 дни</td><td class="r">2 400</td></tr><tr><td>Консултация със счетоводител</td><td class="r">1 200</td></tr><tr><td>AI за касови бележки</td><td class="r">600</td></tr><tr><td>Резерв (3%)</td><td class="r">700</td></tr><tr class="total"><td>Общо</td><td class="r">25 000</td></tr></table></div>
+    <div class="card bar v" style="padding:12px 14px;"><h3>Х3 · Финансов агент</h3>
+      <table class="data tight"><tr><td>Правен анализ</td><td class="r">2 000</td></tr><tr><td>Разработчик, 20 дни (20% време)</td><td class="r">4 400</td></tr><tr><td>Дизайнер, 5 дни</td><td class="r">900</td></tr><tr><td>Езиков модел за прототипа</td><td class="r">500</td></tr><tr><td>Пилот: 50 души × 10 €</td><td class="r">500</td></tr><tr><td>Външен тест на агента</td><td class="r">1 500</td></tr><tr><td>Резерв</td><td class="r">200</td></tr><tr class="total"><td>Общо</td><td class="r">10 000</td></tr></table></div>
+  </div>
+  <p class="note">Резервът е най-голям при Х1, защото там е най-големият екип. При Х3 няма нужда от резерв: при проблем експериментът спира.</p>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <span class="tag">04 · План</span>
+  <h2>12 месеца, три паралелни потока и врати за решение</h2>
+  <p class="sub">„Подготовка за неуспех“ от лекцията: критериите за успех и за спиране са записани предварително</p>
+  <div class="gantt">
+    <div></div><div class="mh">м.1</div><div class="mh">м.2</div><div class="mh">м.3</div><div class="mh">м.4</div><div class="mh">м.5</div><div class="mh">м.6</div><div class="mh">м.7</div><div class="mh">м.8</div><div class="mh">м.9</div><div class="mh">м.10</div><div class="mh">м.11</div><div class="mh">м.12</div>
+    <div class="rl">Х1 · Умен бюджет<small>Hybrid, спринтове по 2 седм.</small></div>
+    <div class="b" style="grid-column:2/6;background:var(--enhance);">Спринтове 1–8: категоризация, прогноза</div>
+    <div class="b" style="grid-column:6/7;background:#fff;color:var(--navy);border:1.5px dashed var(--constrain);">Външен тест</div>
+    <div class="gt" style="grid-column:7/8;"><i></i>Premium</div>
+    <div class="b" style="grid-column:8/14;background:#7ea6d3;">Kanban: цени, A/B тест, поддръжка</div>
+    <div class="rl">Х2 · Бизнес режим<small>Agile MVP</small></div>
+    <div class="b" style="grid-column:2/3;background:#7cb08e;">Интервюта</div>
+    <div class="b" style="grid-column:3/8;background:var(--accept);">Минимален продукт: фактури, ДДС праг, бележки</div>
+    <div class="b" style="grid-column:8/11;background:#7cb08e;">Пилот с 50 души</div>
+    <div class="gt" style="grid-column:11/12;"><i></i>Врата</div>
+    <div class="rl">Х3 · Финансов агент<small>Експерименти, 20% време</small></div>
+    <div class="b" style="grid-column:2/4;background:#a88ad0;">Правен анализ</div>
+    <div class="gt" style="grid-column:4/5;"><i></i>Врата 1</div>
+    <div class="b" style="grid-column:5/8;background:var(--violet);">Прототип</div>
+    <div class="b" style="grid-column:8/9;background:#fff;color:var(--navy);border:1.5px dashed var(--constrain);">Тест</div>
+    <div class="b" style="grid-column:9/12;background:#a88ad0;">Пилот с 50 души</div>
+    <div class="gt" style="grid-column:12/13;"><i></i>Врата 2</div>
+  </div>
+  <table class="data tight" style="margin-top:20px;">
+    <tr><th>Врата</th><th>Продължаваме, ако</th><th>Спираме, ако</th></tr>
+    <tr><td>Х1 · м.9</td><td>Поне 4% от активните потребители плащат</td><td>Под 2%: връщаме безплатния модел и пазим категоризацията</td></tr>
+    <tr><td>Х2 · м.10</td><td>30 от 50 фрийлансъри ползват всяка седмица, 10 предплащат</td><td>Под 15 активни: модулът остава вътре в продукта, без отделна цена</td></tr>
+    <tr><td>Х3 · м.3 и м.11</td><td>Правно е възможно. 40% от пилота приемат предложение. 0 действия без одобрение</td><td>Правна пречка или грешно действие: спиране, анализ без вина, извлечени уроци</td></tr>
+  </table>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <span class="tag">04 · Предишните теми на практика</span>
+  <h2>Всяка инициатива е проект, управляван с инструментите от Лекции 1–7</h2>
+  <p class="sub">Различните хоризонти искат различно управление. Затова не ползваме един шаблон за всички</p>
+  <table class="data">
+    <tr><th style="width:230px;">Инструмент</th><th>Х1 · Умен бюджет</th><th>Х2 · Бизнес режим</th><th>Х3 · Финансов агент</th></tr>
+    <tr><td><b>Л2 · SMART цел</b></td><td>4% платени до м.9</td><td>30 активни от 50 до м.10</td><td>Решение „да/не“ до м.11</td></tr>
+    <tr><td><b>Л3 · Фиксиран (Constrain)</b></td><td>Разходи: 65 000 €</td><td>Време: пилот в м.7</td><td>Разходи и време: 10 000 €, 11 мес.</td></tr>
+    <tr><td><b>Л3 · Компромис (Accept)</b></td><td>Обхват: прогнозата може във v2</td><td>Обхват: без банкова връзка за фирми</td><td>Обхват: само абонаменти, ако тарифите не стигнат</td></tr>
+    <tr><td><b>Л5 · Най-голям риск</b></td><td>Малко абонати · 3×4 = 12</td><td>Грешка в ДДС правилата · 2×5 = 10</td><td>Правна пречка · 4×4 = 16</td></tr>
+    <tr><td><b>Л6 · Подход</b></td><td>Hybrid, както v1.0</td><td>Agile: интервюта → MVP → пилот</td><td>Кратки експерименти, Kanban</td></tr>
+    <tr><td><b>Л7 · Вътрешен предприемач</b></td><td>Продуктовият собственик на приложението</td><td>Разработчикът, предложил идеята, с ментор</td><td>Двама доброволци с 20% от времето си, по примера на Google</td></tr>
+  </table>
+  <div class="card bar gd" style="margin-top:14px;padding:12px 18px;"><p style="font-size:16px;"><b>Конфликтът от Лекция 7, отново:</b> проектите по поръчка искат същите хора. Решение чрез сътрудничество: ръководството резервира капацитета писмено, а вътрешните предприемачи получават признание и бонус от първите приходи.</p></div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <span class="tag">04 · AI интеграция</span>
+  <h2>AI в трите инициативи и външното му тестване</h2>
+  <p class="sub">Отговор на въпроса: тестваме ли интеграцията отвън и колко струва това като пари и време</p>
+  <table class="data tight">
+    <tr><th>Инициатива</th><th>Какво тестваме</th><th>Кой</th><th class="r">Време</th><th class="r">Цена</th><th>Праг за пускане</th></tr>
+    <tr><td>Х1 · категоризация</td><td>2 000 анонимни реални транзакции с ръчни категории. Цена и време на отговор при 10× натоварване</td><td>Външна QA фирма</td><td class="r">2 седм.</td><td class="r">4 000 €</td><td>≥ 92% вярно, ≤ 0,05 € на потребител месечно, ≤ 2 сек.</td></tr>
+    <tr><td>Х2 · касови бележки</td><td>200 бележки от различни търговци, лошо осветление, смачкана хартия</td><td>Вътрешен QA</td><td class="r">2 дни</td><td class="r">в QA дните</td><td>≥ 95% верни суми и ДДС</td></tr>
+    <tr><td>Х3 · агент</td><td>Опити агентът да бъде подведен (prompt injection), грешни действия, действие без одобрение</td><td>Външен тестер по сигурност</td><td class="r">1 седм.</td><td class="r">1 500 €</td><td>0 действия без одобрение</td></tr>
+    <tr class="total"><td>Общо</td><td colspan="2"></td><td class="r">≈ 3,5 седм.</td><td class="r">5 500 €</td><td>5,5% от бюджета</td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:16px;">
+    <div class="card bar e" style="padding:12px 16px;"><h3>Цена на работа</h3><p>3 600 € годишно за модела и облака на Х1. Таван на потребител, за да не расте сметката с успеха.</p></div>
+    <div class="card bar a" style="padding:12px 16px;"><h3>Кога</h3><p>Тестовете са в графика преди всяка врата, не след пускането. Затова пускането на Premium е в м.6, а не в м.5.</p></div>
+    <div class="card bar v" style="padding:12px 16px;"><h3>Как ползвахме AI в упражнението</h3><p>Claude даде 3 идеи и критика на нашите. Пропусна лиценза за инвестиции, затова проверяваме всяка оценка.</p></div>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <span class="tag">05 · Ползи и рискове</span>
+  <h2>Какво печели компанията и какво може да се обърка</h2>
+  <p class="sub">Рисковете са оценени със скалата от Лекция 5: вероятност × въздействие</p>
+  <div class="grid g2" style="grid-template-columns: 1fr 1.35fr; gap: 22px;">
+    <div class="card bar a"><h3>Очаквани ползи</h3><ul>
+      <li><b>Приход от продукта</b>: при 25 000 активни и 5% платени ≈ 75 000 €/год. от Х1</li>
+      <li><b>Нов сегмент</b> със същата технология (Х2)</li>
+      <li><b>Опция за бъдещето</b> за 10 000 €: знаем дали агентите са наш пазар, преди конкурентите</li>
+      <li><b>Задържане на хората</b>: вътрешните предприемачи имат причина да не напуснат</li>
+      <li>По-малка зависимост от поръчки, които AI поевтинява</li></ul>
+      <p class="note">Числата за приходи са допускания, които вратите проверяват.</p></div>
+    <table class="data tight">
+      <tr><th>Риск</th><th class="m">В×Вз</th><th>Отговор</th></tr>
+      <tr><td>Х3: правна пречка за действие от името на клиента</td><td class="m"><span class="sc hi">16</span></td><td>Избягване: правен анализ първи, врата в м.3</td></tr>
+      <tr><td>Х3: агентът извършва грешно действие</td><td class="m"><span class="sc hi">15</span></td><td>Намаляване: винаги одобрение от човек, външен тест</td></tr>
+      <tr><td>Х1: под 4% платени абонати</td><td class="m"><span class="sc md">12</span></td><td>Намаляване: месец безплатен пробен период, A/B тест на цената</td></tr>
+      <tr><td>Портфолио: хората са изтеглени към поръчки</td><td class="m"><span class="sc md">12</span></td><td>Намаляване: резервиран капацитет от ръководството</td></tr>
+      <tr><td>Х2: грешка в правилата за ДДС</td><td class="m"><span class="sc md">10</span></td><td>Прехвърляне: проверка от счетоводител, ясно уведомление</td></tr>
+      <tr><td>Х1: разходът за AI расте с потребителите</td><td class="m"><span class="sc md">9</span></td><td>Намаляване: модел на телефона, таван на потребител</td></tr>
+    </table>
+  </div>
+  <div class="num">13</div>
+</section>
+
+<!-- 14 -->
+<section class="slide dark">
+  <span class="tag">05 · Innovation Pitch</span>
+  <h2>Защо ръководството да одобри</h2>
+  <p class="sub">Три причини, едно искане</p>
+  <div class="grid g3" style="margin-bottom:22px;">
+    <div class="card" style="background:#24345c;border-color:#3a4a73;"><h3 style="color:#fff;">1 · Пазим днешния бизнес</h3><p style="color:#d6dcea;">Х1 превръща продукта в приход. Връща се при 1 090 абоната за година.</p></div>
+    <div class="card" style="background:#24345c;border-color:#3a4a73;"><h3 style="color:#fff;">2 · Растем в съседен пазар</h3><p style="color:#d6dcea;">Х2 ползва същия код и екип за нов сегмент с проверка от 50 реални клиенти.</p></div>
+    <div class="card" style="background:#24345c;border-color:#3a4a73;"><h3 style="color:#fff;">3 · Евтина опция за бъдещето</h3><p style="color:#d6dcea;">Х3 струва 10%. При неуспех губим малко и печелим знание.</p></div>
+  </div>
+  <div class="ask" style="background:#1b2a4d;border-color:var(--gold);">
+    <p style="font-size:21px;color:#fff;"><b>Искаме:</b> 100 000 € в три транша (65–25–10), прегледи на вратите в м.3, м.9, м.10 и м.11 и писмено резервиран капацитет на екипите.</p>
+    <p style="font-size:17px;color:#b9c3dc;margin-top:8px;">Максимална загуба, ако Х2 и Х3 се провалят: 35 000 €, като категоризацията от Х1 и наученото остават в компанията.</p>
+  </div>
+  <p style="position:absolute;bottom:60px;left:84px;color:#b9c3dc;font-size:17px;">Благодарим. Въпроси от инвестиционния комитет?</p>
+  <div class="num" style="color:#8f9bb8;">14</div>
+</section>
+
+</body>
+</html>

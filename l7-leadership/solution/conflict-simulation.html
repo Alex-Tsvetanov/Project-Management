@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Конфликт в проектен екип</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --navy: #14213d;
+    --navy-2: #24345c;
+    --cream: #f6f4ef;
+    --card: #fbfaf7;
+    --line: #dcd8cf;
+    --muted: #55607a;
+    --gold: #c9a227;
+    --constrain: #b23a48;
+    --enhance: #2f6fb0;
+    --accept: #3d8b5a;
+    --violet: #7a4fb5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); }
+  body { font-family: "Rubik", "Helvetica Neue", Arial, sans-serif; color: var(--navy); font-size: 19px; line-height: 1.4; }
+  .slide { width: 1280px; height: 720px; padding: 64px 84px 56px; position: relative; overflow: hidden; page-break-after: always; background: var(--cream); }
+  .slide:last-child { page-break-after: auto; }
+  .dark { background: var(--navy); color: #f3efe6; }
+  h1, h2 { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; letter-spacing: -0.01em; }
+  h1 { font-size: 64px; line-height: 1.08; }
+  h2 { font-size: 40px; line-height: 1.12; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 21px; margin-bottom: 26px; }
+  .dark .sub { color: #b9c3dc; }
+  .accent { width: 106px; height: 5px; background: var(--gold); margin-bottom: 26px; }
+  .num { position: absolute; left: 84px; bottom: 26px; font-size: 14px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .grid { display: grid; gap: 18px; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g4 { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .g5 { grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+  .card h3 { font-size: 20px; font-weight: 600; margin-bottom: 6px; }
+  .card p, .card li { font-size: 16.5px; color: #33405c; }
+  .card ul { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+  .bar { border-top: 5px solid; }
+  .c { border-color: var(--constrain); } .e { border-color: var(--enhance); } .a { border-color: var(--accept); } .v { border-color: var(--violet); } .gd { border-color: var(--gold); }
+  .tc { color: var(--constrain); } .te { color: var(--enhance); } .ta { color: var(--accept); } .tv { color: var(--violet); }
+  table.data { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+  table.data th { text-align: left; font-weight: 600; background: var(--navy); color: #fff; padding: 8px 10px; }
+  table.data td { padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: #2b3754; }
+  table.data tr:nth-child(even) td { background: #fbfaf7; }
+  table.data td.r, table.data th.r { text-align: right; white-space: nowrap; }
+  table.data td.m, table.data th.m { text-align: center; white-space: nowrap; }
+  table.data tr.total td { font-weight: 600; border-top: 2px solid var(--navy); background: transparent; }
+  table.data.tight td, table.data.tight th { padding: 5px 8px; font-size: 14.5px; line-height: 1.3; }
+  .toc { border-top: 1px solid var(--line); }
+  .toc div { display: flex; gap: 60px; padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 24px; font-weight: 500; }
+  .toc span { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; width: 50px; }
+  .note { font-size: 15px; color: var(--muted); margin-top: 14px; }
+  .big { font-family: "Source Serif 4", Georgia, serif; font-size: 34px; font-weight: 700; }
+  .kpi { display: flex; gap: 14px; }
+  .kpi .card { flex: 1; text-align: center; padding: 12px 10px; }
+  .kpi .big { display: block; }
+  .kpi small { color: var(--muted); font-size: 14.5px; }
+  .steps { display: flex; flex-direction: column; gap: 12px; }
+  .steps .card { display: flex; gap: 16px; align-items: flex-start; padding: 14px 18px; }
+  .steps .n { font-family: "Source Serif 4", Georgia, serif; font-size: 30px; font-weight: 700; color: var(--gold); line-height: 1; width: 28px; flex: none; }
+
+  /* scores and pills */
+  .sc { display: inline-block; min-width: 34px; text-align: center; font-weight: 600; color: #fff; border-radius: 6px; padding: 1px 6px; font-size: 14px; }
+  .hi { background: #c8424f; } .md { background: #e0b43a; color: #3a2c00; } .lo { background: #4f9a69; } .nx { background: var(--navy-2); }
+  .pill { display: inline-block; font-size: 12.5px; font-weight: 600; padding: 2px 9px; border-radius: 99px; color: #fff; white-space: nowrap; }
+  .pill.wf { background: var(--navy-2); } .pill.ag { background: var(--enhance); } .pill.hy { background: var(--violet); } .pill.xp { background: var(--accept); }
+
+  /* decision matrix */
+  .dm td.s { text-align: center; font-weight: 600; font-size: 16px; }
+  .dm td.s5 { background: #dcefe2 !important; } .dm td.s4 { background: #ecf5ee !important; }
+  .dm td.s1 { background: #f6dfe1 !important; } .dm td.s2 { background: #fbeef0 !important; }
+  .dm th.hyc, .dm td.hyc { box-shadow: inset 2px 0 0 var(--violet), inset -2px 0 0 var(--violet); }
+  .bars { display: flex; flex-direction: column; gap: 14px; }
+  .bars .row { display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 12px; font-size: 16px; font-weight: 500; }
+  .bars .track { height: 38px; background: #ebe8e1; border-radius: 6px; }
+  .bars .fill { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; color: #fff; font-weight: 600; font-size: 16px; }
+
+  /* timeline */
+  .tl { display: grid; grid-template-columns: 150px repeat(8, 1fr); column-gap: 4px; row-gap: 8px; align-items: stretch; }
+  .tl .mh { font-size: 14.5px; font-weight: 600; color: var(--muted); text-align: center; padding-bottom: 2px; border-bottom: 2px solid var(--line); }
+  .tl .ln { font-size: 15.5px; font-weight: 600; display: flex; align-items: center; color: var(--navy); }
+  .tl .ln small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .tl .b { border-radius: 6px; padding: 7px 9px; font-size: 13.5px; line-height: 1.25; color: #fff; display: flex; flex-direction: column; justify-content: center; min-height: 50px; }
+  .tl .b b { font-weight: 600; font-size: 14.5px; }
+  .tl .wfb { background: var(--navy-2); }
+  .tl .scb { background: var(--enhance); }
+  .tl .kbb { background: var(--accept); }
+  .tl .exb { background: #fff; color: var(--navy); border: 1.5px dashed var(--constrain); }
+  .tl .gt { display: flex; align-items: center; justify-content: flex-end; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--navy); text-align: right; line-height: 1.2; }
+  .tl .gt i { width: 14px; height: 14px; background: var(--gold); transform: rotate(45deg); flex: none; display: inline-block; }
+  .tl .empty { min-height: 46px; }
+
+  /* kanban */
+  .kb { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .kb .col { background: #ebe8e1; border-radius: 8px; padding: 8px; min-height: 270px; }
+  .kb .col h4 { font-size: 13px; font-weight: 600; margin-bottom: 2px; }
+  .kb .col .wip { font-size: 11.5px; color: var(--constrain); font-weight: 600; margin-bottom: 8px; display: block; }
+  .kb .col .wip.nowip { color: var(--muted); font-weight: 400; }
+  .kb .t { background: #fff; border-radius: 6px; padding: 6px 7px; font-size: 12.5px; line-height: 1.25; margin-bottom: 6px; border-left: 4px solid var(--enhance); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  .kb .t.must { border-left-color: var(--constrain); } .kb .t.should { border-left-color: #e0b43a; } .kb .t.bug { border-left-color: var(--violet); }
+
+  .quote { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--navy); }
+  .ai-row { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: #33405c; }
+  .ai-row:last-child { border-bottom: 0; }
+  .ai-row b { color: var(--navy); font-weight: 600; }
+  .pc li { margin-bottom: 7px; }
+  .who { display: grid; grid-template-columns: 150px 1fr 1fr 1fr; gap: 0; font-size: 15.5px; }
+  .who div { padding: 6px 12px; border-bottom: 1px solid var(--line); color: #2b3754; }
+  .who .h { background: var(--navy); color: #fff; font-weight: 600; border-bottom: 0; }
+  .who .n { font-weight: 600; color: var(--navy); }
+  .who .n small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+  .play { display: grid; grid-template-columns: 112px 1fr; gap: 0; }
+  .play > div { padding: 8px 12px; border-bottom: 1px solid var(--line); font-size: 15.5px; color: #2b3754; }
+  .play .t { font-family: "Source Serif 4", Georgia, serif; font-weight: 700; color: var(--gold); font-size: 18px; }
+  .play b { color: var(--navy); }
+  .play i { color: var(--muted); }
+  .tuck { display: flex; gap: 6px; }
+  .tuck div { flex: 1; text-align: center; padding: 8px 4px; border-radius: 6px; background: #ebe8e1; font-size: 14px; font-weight: 500; }
+  .tuck div.now { background: var(--constrain); color: #fff; }
+  .tuck div.next { background: #fff; border: 2px dashed var(--accept); }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;">
+  <div class="accent"></div>
+  <span class="tag">Лекция 7 · Лидерски умения и управление на проектни екипи</span>
+  <h1>Симулация на конфликт<br>в проектен екип</h1>
+  <p class="sub" style="margin-top:22px;font-size:24px;">Иновативният дизайн срещу срока: как Даниел води екипа на TechsCOOL към общо решение</p>
+  <p style="position:absolute;bottom:56px;left:84px;color:#b9c3dc;font-size:17px;">Технически университет – София · Управление на проекти · Упражнение</p>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <h2>Съдържание</h2>
+  <p class="sub">Ролева игра по сценария от упражнението и анализ с инструментите от Лекции 1–7</p>
+  <div class="toc">
+    <div><span>01</span>Сценарият: екип, роли, причини за конфликта</div>
+    <div><span>02</span>Ролевата игра: как протече дискусията</div>
+    <div><span>03</span>Петте подхода и избраната стратегия</div>
+    <div><span>04</span>Предишните теми на практика</div>
+    <div><span>05</span>Лидерството на Даниел, предизвикателства и какво бихме променили</div>
+    <div><span>06</span>AI: две употреби и външното тестване</div>
+  </div>
+  <div class="num">2</div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <span class="tag">01 · Сценарий</span>
+  <h2>TechsCOOL: мобилно приложение за задачи</h2>
+  <p class="sub">Четирима души, един програмист и фиксирана дата за пускане</p>
+  <div class="kpi" style="margin-bottom:18px;">
+    <div class="card"><span class="big">6 седмици</span><small>до пускането на v1.0: 3 спринта по 2 седм.</small></div>
+    <div class="card"><span class="big">22 дни</span><small>за код, после 8 дни за тестване</small></div>
+    <div class="card"><span class="big">15 дни</span><small>от времето на Анна остават за интерфейса</small></div>
+    <div class="card"><span class="big">25 дни</span><small>струва интерфейсът на Иван (оценка на Анна)</small></div>
+  </div>
+  <div class="grid g4">
+    <div class="card bar gd"><h3>Даниел</h3><p>Ръководител на проекта. Посредничи, но <b>не заема позиция</b>.</p></div>
+    <div class="card bar e"><h3>Анна</h3><p>Програмист, back-end. Единственият, който пише код, включително интерфейса.</p></div>
+    <div class="card bar v"><h3>Иван</h3><p>UX/UI дизайнер. Представя иновативен интерфейс: жестове, анимации, собствен изглед на календара.</p></div>
+    <div class="card bar a"><h3>Мария</h3><p>Тестър. Ако кодът закъснее, точно нейните 8 дни ще бъдат съкратени.</p></div>
+  </div>
+  <p style="margin-top:18px;font-size:16.5px;"><b>Етап по Тъкман:</b></p>
+  <div class="tuck" style="margin-top:6px;">
+    <div>1 · Формиране</div><div class="now">2 · Борба (сега)</div><div class="next">3 · Нормиране (целта)</div><div>4 · Изпълнение</div><div>5 · Разпадане</div>
+  </div>
+  <p class="note" style="margin-top:8px;">Числата са наше допускане, за да се води спорът с факти. Сценарият не дава срок и оценки.</p>
+  <div class="num">3</div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <span class="tag">01 · Причини</span>
+  <h2>Позиции и интереси на всеки член на екипа</h2>
+  <p class="sub">Позицията е какво човек казва, а интересът е защо. Емпатията (EQ) търси интереса</p>
+  <div class="who">
+    <div class="h">Роля</div><div class="h">Позиция: какво казва</div><div class="h">Интерес: какво всъщност иска</div><div class="h">Страх</div>
+    <div class="n">Иван<small>дизайнер</small></div><div>„Интерфейсът трябва да е целият, иначе сме поредното приложение за задачи“</div><div>Продукт, който се отличава, и признание за работата му</div><div>Идеята му да бъде изрязана и забравена</div>
+    <div class="n">Анна<small>програмист</small></div><div>„Прекалено сложно е за срока“</div><div>Реалистичен план и чист код без извънреден труд</div><div>Закъснението да се стовари на нея</div>
+    <div class="n">Мария<small>тестър</small></div><div>„Който и вариант да изберете, не режете тестването“</div><div>Стабилно издание и време за двете платформи</div><div>Бъговете да излязат при потребителите</div>
+    <div class="n">Даниел<small>ръководител</small></div><div>„Не взимам страна“</div><div>Пускане в срок и сплотен екип</div><div>Да загуби мотивацията на някого</div>
+  </div>
+  <div class="grid g4" style="margin-top:12px;">
+    <div class="card bar c" style="padding:12px 16px;"><h3>Различни цели</h3><p>Иновация (Иван) срещу изпълнимост (Анна)</p></div>
+    <div class="card bar c" style="padding:12px 16px;"><h3>Несъгласие за ролите</h3><p>Кой решава какво влиза в интерфейса?</p></div>
+    <div class="card bar c" style="padding:12px 16px;"><h3>Пропуск в комуникацията</h3><p>Дизайнът е готов, без Анна и Мария да са го виждали</p></div>
+    <div class="card bar c" style="padding:12px 16px;"><h3>Конкуренция</h3><p>За едни и същи 22 дни в графика</p></div>
+  </div>
+  <div class="num">4</div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <span class="tag">02 · Ролева игра</span>
+  <h2>Десетте минути на дискусията</h2>
+  <p class="sub">Даниел не взима страна по дизайна, но води процеса. Това е разликата между неутрален и пасивен</p>
+  <div class="play">
+    <div class="t">0:00–1:30</div><div><b>Даниел</b> отваря срещата: целта е общо решение днес. Правила: говори един, спорим с факти, не с хора. <i>„Ще реша аз само ако до края не се съгласим.“</i></div>
+    <div class="t">1:30–3:30</div><div><b>Иван</b> показва прототипа: плъзгане на задачи, бързо добавяне с жест, анимиран календар. <i>„На пазара има десетки такива приложения. Отличаваме се с усещането.“</i></div>
+    <div class="t">3:30–5:00</div><div><b>Анна</b> дава числа вместо „не“: целият дизайн е 25 дни при 15 налични. Скъпи са анимациите и собственият календар, плъзгането е евтино.</div>
+    <div class="t">5:00–6:00</div><div><b>Мария</b>: <i>„Всеки ден закъснение ми взима ден тест, а тестваме на iOS и Android.“</i> Даниел я кани да говори, преди спорът да се затвори.</div>
+    <div class="t">6:00–8:30</div><div><b>Даниел</b> записва три критерия на дъската: (1) датата не мърда, (2) 8 дни тест, (3) идеята на Иван оцелява. Екипът сравнява три варианта (слайд 6).</div>
+    <div class="t">8:30–10:00</div><div><b>Съгласие</b>: двете най-силни идеи на Иван влизат във v1.0, останалото отива във v1.1 след тест с потребители. Всеки излиза със задача и дата.</div>
+  </div>
+  <div class="num">5</div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <span class="tag">02 · Данни на масата</span>
+  <h2>Три варианта, оценени с PERT (Лекция 4)</h2>
+  <p class="sub">Оценката е на Анна, след еднодневен прототип на най-рисковата част. Наличното време е 15 дни</p>
+  <table class="data">
+    <tr><th>Вариант</th><th class="r">O</th><th class="r">M</th><th class="r">P</th><th class="r">E = (O+4M+P)/6</th><th class="r">σ = (P−O)/6</th><th class="r">Шанс за ≤ 15 дни</th></tr>
+    <tr><td><b>A</b> · Целият дизайн на Иван</td><td class="r">18</td><td class="r">24</td><td class="r">36</td><td class="r">25,0</td><td class="r">3,0</td><td class="r"><span class="sc hi">&lt; 1%</span></td></tr>
+    <tr><td><b>B</b> · Стандартен, прост интерфейс</td><td class="r">8</td><td class="r">10</td><td class="r">14</td><td class="r">10,3</td><td class="r">1,0</td><td class="r"><span class="sc lo">≈ 100%</span></td></tr>
+    <tr><td><b>C</b> · Стандартна основа + плъзгане и бързо добавяне</td><td class="r">10</td><td class="r">12</td><td class="r">17</td><td class="r">12,5</td><td class="r">1,2</td><td class="r"><span class="sc lo">98%</span></td></tr>
+  </table>
+  <div class="grid g3" style="margin-top:20px;">
+    <div class="card bar c"><h3>A: 10 дни отгоре</h3><p>Кодът свършва в ден 32 вместо 22. Тестването изчезва изцяло или датата се мести. И двете нарушават критериите.</p></div>
+    <div class="card bar e"><h3>B: сигурен, но без лице</h3><p>Остават 4,7 дни резерв, но продуктът губи това, което го отличава. Иван губи и мотивацията.</p></div>
+    <div class="card bar a"><h3>C: изпълнява трите критерия</h3><p>98% шанс за срока и 2,5 дни резерв. Двете идеи с най-голям ефект за потребителя влизат в първата версия.</p></div>
+  </div>
+  <p class="note">Шансът е по нормално разпределение: z = (15 − E) / σ. За C: z = 2,1 → 98%.</p>
+  <div class="num">6</div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <span class="tag">03 · Подходи</span>
+  <h2>Петте подхода от лекцията, приложени към този конфликт</h2>
+  <p class="sub">Трите от упражнението плюс избягване и омекотяване. Оценка от 1 до 5 за тази ситуация</p>
+  <table class="data tight">
+    <tr><th style="width:190px;">Подход</th><th>Какво става в TechsCOOL</th><th style="width:300px;">Ефект върху екипа и срока</th><th class="m">Оценка</th></tr>
+    <tr><td><b>Избягване</b></td><td>Даниел отлага. Анна започва по стария дизайн, Иван продължава да рисува</td><td>Два плана в един екип. Конфликтът расте, срокът се губи</td><td class="m"><span class="sc hi">1</span></td></tr>
+    <tr><td><b>Омекотяване</b></td><td>„И двамата сте прави, ще се оправим“</td><td>Спокойно за ден. Решение няма</td><td class="m"><span class="sc hi">2</span></td></tr>
+    <tr><td><b>Компромис</b></td><td>Временен интерфейс за тестовата версия, финалният се обсъжда после</td><td>Бързо, но интерфейсът се пише два пъти. Мария тества нещо, което ще се смени</td><td class="m"><span class="sc md">3</span></td></tr>
+    <tr><td><b>Принудително</b></td><td>Даниел налага простия вариант B заради срока</td><td>Срокът е спасен за 5 минути. Иван се чувства загубил, иновацията изчезва</td><td class="m"><span class="sc md">3</span></td></tr>
+    <tr style="outline:2px solid var(--accept);"><td><b>Сътрудничество</b></td><td>Общи критерии, числа и трети вариант C, който никой не е предложил сам</td><td>45 мин. и 1 ден прототип. Всички печелят, решението се поддържа от всички</td><td class="m"><span class="sc lo">5</span></td></tr>
+  </table>
+  <div class="card" style="margin-top:12px;padding:12px 18px;">
+    <p><b>Избор: сътрудничество с ограничено време.</b> Ако до края на срещата няма съгласие, Даниел решава по трите критерия, т.е. принудителният подход остава като резервен, а не като първи ход.</p>
+  </div>
+  <div class="num">7</div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <span class="tag">03 · Решение</span>
+  <h2>Какво решихме и кой какво прави</h2>
+  <p class="sub">Вариант C: иновацията се разделя на две версии, а данните от потребителите решават продължението</p>
+  <div class="grid g4">
+    <div class="card bar v"><h3>Иван</h3><ul><li>Предава дизайна на v1.0 до ден 3</li><li>Води тест с 5 потребители на целия си концепт в спринт 2</li><li>Резултатът решава обхвата на v1.1</li></ul></div>
+    <div class="card bar e"><h3>Анна</h3><ul><li>Стандартна основа + плъзгане и бързо добавяне: 12,5 дни</li><li>Анимациите и календарът минават в беклога за v1.1</li></ul></div>
+    <div class="card bar a"><h3>Мария</h3><ul><li>Пише тестовите случаи още от спринт 1, докато Анна пише кода</li><li>8-те дни тест са правило, не резерв</li></ul></div>
+    <div class="card bar gd"><h3>Даниел</h3><ul><li>Записва решението и причината</li><li>Показва идеите на Иван на прегледа на спринта</li><li>Ретроспектива след 2 седмици</li></ul></div>
+  </div>
+  <div class="grid g3" style="margin-top:18px;">
+    <div class="card"><span class="big ta">98%</span><p>шанс интерфейсът да е готов в 15-те дни</p></div>
+    <div class="card"><span class="big ta">8 / 8</span><p>дни тестване остават непокътнати</p></div>
+    <div class="card"><span class="big ta">2 от 5</span><p>иновации на Иван влизат във v1.0, другите 3 чакат теста</p></div>
+  </div>
+  <div class="num">8</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <span class="tag">04 · Предишните теми</span>
+  <h2>Как предишните лекции помогнаха за решението</h2>
+  <p class="sub">Конфликтът се разреши с инструментите от курса, а не само с добро желание</p>
+  <div class="grid g3">
+    <div class="card bar e"><h3>Л1 · Жизнен цикъл</h3><p>Сме във фаза „Изпълнение“, при предаването от дизайн към код. Остатъкът от дизайна отива в следващ цикъл: v1.1.</p></div>
+    <div class="card bar a"><h3>Л2 · SWOT</h3><p>Силна страна: дизайнът на Иван. Слабост: един програмист. Заплаха: закъснение. Вариант C ползва силата, без да удря слабостта.</p></div>
+    <div class="card bar c"><h3>Л3 · Приоритетна матрица</h3><p><b>Време</b>: Constrain (датата не мърда). <b>Разходи</b>: Enhance (без нови хора). <b>Обхват</b>: Accept, част от дизайна чака v1.1.</p></div>
+    <div class="card bar gd"><h3>Л4 · Оценка</h3><p>PERT с три оценки замени „много е сложно“ с 25 срещу 15 дни. Числата свалиха емоцията от спора.</p></div>
+    <div class="card bar v"><h3>Л5 · Риск</h3><p>„Интерфейсът не става в срок“: 4×4 = <span class="sc hi">16</span> → 2×4 = <span class="sc md">8</span>. „Недостатъчно тестване“: 3×5 = <span class="sc hi">15</span> → 1×5 = <span class="sc lo">5</span>. Нов риск: „Иван губи мотивация“, 3×3 = <span class="sc md">9</span>.</p></div>
+    <div class="card bar e"><h3>Л6 · Hybrid и Scrum</h3><p>Решението е взето на планирането на спринта. Еднодневният прототип е spike. Тестовете са в Definition of Done. Потребителите виждат идеите на прегледа на спринта.</p></div>
+  </div>
+  <div class="num">9</div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <span class="tag">05 · Лидерство</span>
+  <h2>Даниел като лидер, а не само като мениджър</h2>
+  <p class="sub">Мениджърът пази плана. Лидерът води хората към решение, когато планът не стига</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3>Емоционална интелигентност на практика</h3>
+      <div class="ai-row"><b>Самосъзнание</b><span>Знае, че харесва дизайна на Иван, и затова не гласува първи</span></div>
+      <div class="ai-row"><b>Саморегулация</b><span>Не прекъсва спора, но го връща към фактите</span></div>
+      <div class="ai-row"><b>Мотивация</b><span>Показва, че целта е общ успех, а не победител</span></div>
+      <div class="ai-row"><b>Емпатия</b><span>Чува страха на Иван и тихия глас на Мария</span></div>
+      <div class="ai-row"><b>Социални умения</b><span>Превръща три позиции в три общи критерия</span></div>
+    </div>
+    <div class="card">
+      <h3>Противоречията от лекцията, които Даниел балансира</h3>
+      <div class="ai-row"><b>Иновации ↔ стабилност</b><span>2 идеи сега, 3 след теста с потребители</span></div>
+      <div class="ai-row"><b>Гъвкавост ↔ твърдост</b><span>Гъвкав за обхвата, твърд за датата и за 8-те дни тест</span></div>
+      <div class="ai-row"><b>Индивид ↔ екип</b><span>Иван получава признание, решението е на екипа</span></div>
+      <div class="ai-row"><b>Намеса ↔ наблюдение</b><span>Оставя екипа да намери варианта, намесва се само при задънена улица</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;border-left:5px solid var(--constrain);">
+    <p><b>Грешката от сценария:</b> „не заема позиция“. Неутралност по дизайна е правилна, но неутралност по процеса оставя вакуум. Даниел трябва да постави критериите и срока за решение.</p>
+  </div>
+  <div class="num">10</div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <span class="tag">05 · Изводи от играта</span>
+  <h2>Предизвикателства и какво бихме променили</h2>
+  <p class="sub">Отговорите на въпросите от упражнението</p>
+  <div class="grid g3">
+    <div class="card bar c">
+      <h3>Основни предизвикателства</h3>
+      <ul>
+        <li>Иван защитава себе си, не само дизайна</li>
+        <li>„Сложно е“ без числа звучи като „не“</li>
+        <li>Мария говори последна и почти не беше чута</li>
+        <li>Без позиция на Даниел спорът се върти в кръг</li>
+      </ul>
+    </div>
+    <div class="card bar a">
+      <h3>Какво бихме променили</h3>
+      <ul>
+        <li>Преглед на дизайна с Анна и Мария <b>преди</b> да се покаже на всички</li>
+        <li>Оценка с три числа при всяко „не става“</li>
+        <li>Критериите се казват в началото, не в минута 6</li>
+        <li>Мария говори втора, не последна</li>
+      </ul>
+    </div>
+    <div class="card bar e">
+      <h3>Превенция: от Борба към Нормиране</h3>
+      <ul>
+        <li><b>Основни правила</b>: факти, не хора. Тестът не се реже</li>
+        <li><b>Управление на таланти</b>: Иван води потребителския тест (автономия и отговорност). Анна учи анимации за v1.1</li>
+        <li><b>Признание</b> на прегледа на спринта</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px;">
+    <p><b>Какво научихме:</b> подходът променя динамиката. Принудата дава бързо решение, но слаб екип. Сътрудничеството струва 45 минути и дава решение, което всички пазят.</p>
+  </div>
+  <div class="num">11</div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <span class="tag">06 · AI</span>
+  <h2>AI в екипа и външното тестване на интеграцията</h2>
+  <p class="sub">AI сваля натиска от двете места, където е конфликтът: времето на Анна и времето на Мария</p>
+  <div class="grid g2">
+    <div class="card bar a">
+      <h3>1 · Тестови случаи от историите и дизайна</h3>
+      <div class="ai-row"><b>Какво</b><span>AI генерира чернова на тестовите случаи. Мария ги проверява и допълва</span></div>
+      <div class="ai-row"><b>Цена</b><span>2 лиценза × 2 месеца × ≈ 20 € = 80 €</span></div>
+      <div class="ai-row"><b>Време</b><span>1 ден настройка, ≈ 0,5 ден проверка на спринт</span></div>
+      <div class="ai-row"><b>Ефект</b><span>Случаите са готови преди ден 22, 8-те дни са само за изпълнение</span></div>
+    </div>
+    <div class="card bar v">
+      <h3>2 · Прототип и код</h3>
+      <div class="ai-row"><b>Какво</b><span>Иван прави кликаем прототип за теста с AI. Анна ползва асистент за кода на жестовете</span></div>
+      <div class="ai-row"><b>Цена</b><span>Включено в същите лицензи, + 1 лиценз за Иван ≈ 40 €</span></div>
+      <div class="ai-row"><b>Време</b><span>Прототип за 1 ден вместо 3. Кодът се преглежда като всеки друг</span></div>
+      <div class="ai-row"><b>Риск</b><span>Грешен тест или код, който изглежда верен. Човек одобрява всичко</span></div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px;border-left:5px solid var(--gold);">
+    <h3>Външно тестване на самата AI интеграция</h3>
+    <p>Независим QA партньор проверява извадка от 30 AI тестови случая срещу изискванията и ги пуска на 15 реални устройства с iOS и Android. <b>Цена ≈ 1&nbsp;200 €</b> (3 човекодни × 400 €), <b>време 5 работни дни</b> в седмица 4, паралелно с разработката, така че датата не мърда. Праг: поне 90% верни случаи. Иначе Мария пише останалите ръчно. <b>Общо за AI: ≈ 1&nbsp;320 € и 1,5 дни вътрешно време.</b></p>
+  </div>
+  <div class="num">12</div>
+</section>
+
+<!-- 13 -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;">
+  <div class="accent"></div>
+  <span class="tag">Изводи</span>
+  <h2 style="font-size:44px;margin-bottom:24px;">Конфликтът не е проблем, ако лидерът го води</h2>
+  <div class="steps" style="max-width:1000px;">
+    <div class="card" style="background:#24345c;border-color:#34477a;"><span class="n">1</span><p style="color:#e6e9f2;">Зад всяка позиция има интерес. Емпатията го намира, числата го показват.</p></div>
+    <div class="card" style="background:#24345c;border-color:#34477a;"><span class="n">2</span><p style="color:#e6e9f2;">Сътрудничеството с ограничено време даде вариант, който никой не предложи сам: 98% шанс за срока, пълно тестване и жива иновация.</p></div>
+    <div class="card" style="background:#24345c;border-color:#34477a;"><span class="n">3</span><p style="color:#e6e9f2;">Неутрален по съдържанието, твърд по процеса: така Даниел води екипа от Борба към Нормиране.</p></div>
+  </div>
+  <p style="position:absolute;bottom:40px;left:84px;color:#b9c3dc;font-size:17px;">Благодарим за вниманието. Въпроси?</p>
+</section>
+
+</body>
+</html>
